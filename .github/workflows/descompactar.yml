@@ -11,14 +11,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-  with:
-    token: ${{ secrets.GH_WORKFLOW_TOKEN }}
-    
+        with:
+          token: ${{ secrets.GH_WORKFLOW_TOKEN }}
 
       - name: Extrair arquivos do ZIP
         run: |
           unzip -o ano-um-apocalipse-github-apk.zip
-          rm ano-um-apocalipse-github-apk.zip
+          rm -f ano-um-apocalipse-github-apk.zip
 
       - name: Salvar arquivos extraídos no repositório
         run: |
